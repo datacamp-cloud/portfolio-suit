@@ -1,22 +1,3 @@
-const links = document.querySelectorAll('a[href^="#"]');
-links.forEach((link) => {
-  link.addEventListener('click', (event) => {
-    const target = document.querySelector(link.getAttribute('href'));
-    if (target) { event.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  });
-});
-
-const themeToggle = document.getElementById('themeToggle');
-const savedTheme = localStorage.getItem('portfolio-theme');
-if (savedTheme === 'light') document.body.classList.add('light');
-if (themeToggle) {
-  themeToggle.addEventListener('click', () => {
-    document.body.classList.toggle('light');
-    localStorage.setItem('portfolio-theme', document.body.classList.contains('light') ? 'light' : 'dark');
-  });
-}
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('is-visible'); });
-}, { threshold: 0.12 });
-document.querySelectorAll('.section, .project').forEach((el) => observer.observe(el));
+const toggle=document.getElementById('themeToggle');try{document.body.classList.toggle('light',localStorage.getItem('portfolio-theme')==='light')}catch{}toggle?.addEventListener('click',()=>{document.body.classList.toggle('light');try{localStorage.setItem('portfolio-theme',document.body.classList.contains('light')?'light':'dark')}catch{}});
+const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('#site-menu');function closeMenu(){nav?.classList.remove('open');menu?.setAttribute('aria-expanded','false')}menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target)}}),{threshold:0.05});document.querySelectorAll('.section').forEach(el=>observer.observe(el));document.body.classList.add('motion-ready')}
